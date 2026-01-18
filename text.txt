@@ -1,0 +1,621 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy 1st Anniversary My Love</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* Custom Aesthetics */
+        :root {
+            --primary-pink: #ffb7c5;
+            --soft-beige: #fef8f0;
+            --lavender: #e6e6fa;
+            --deep-red: #d44d5c;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #e6e6fa 100%);
+            overflow-x: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1, h2, .handwritten {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(255, 183, 197, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            width: 100%;
+            max-width: 420px;
+            height: 90vh;
+            max-height: 850px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Slide Transitions */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(20px);
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            z-index: 10;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .animate-heartbeat { animation: heartbeat 1.5s infinite; }
+
+        @keyframes drift {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        .floating-bg-heart {
+            position: absolute;
+            color: rgba(255, 183, 197, 0.4);
+            animation: drift 10s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar for text areas */
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #ffb7c5; border-radius: 4px; }
+
+        .hidden-note {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        .hidden-note.revealed {
+            transform: rotateY(180deg);
+            background: #ffe4e1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Audio -->
+    <audio id="bg-music" loop>
+        <!-- Free royalty free romantic piano music -->
+        <source src="https://cdn.pixabay.com/download/audio/2022/10/14/audio_9939f792cb.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Background Elements (Generated via JS) -->
+    <div id="bg-container" class="fixed inset-0 pointer-events-none w-full h-full overflow-hidden"></div>
+
+    <!-- Main App Container -->
+    <div class="glass-card flex flex-col relative">
+        
+        <!-- Music Control (Top Right) -->
+        <button onclick="toggleMusic()" class="absolute top-4 right-4 z-50 p-2 bg-white/50 rounded-full hover:bg-white transition-all text-pink-500 shadow-sm">
+            <i data-lucide="music" id="music-icon" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Slide 1: Welcome -->
+        <div class="slide active" id="slide-1">
+            <div class="flex flex-col items-center text-center space-y-6">
+                <i data-lucide="heart" class="w-24 h-24 text-red-400 fill-red-400 animate-heartbeat drop-shadow-lg"></i>
+                <h1 class="text-4xl text-gray-800 mt-4">Hey love...</h1>
+                <p class="text-lg text-gray-600 font-medium">
+                    Before you go ahead,<br>take a deep breath. 💕<br>
+                    <span class="text-sm text-gray-400 mt-2 block">(Turn on your volume)</span>
+                </p>
+                <div class="mt-8">
+                    <button onclick="nextSlide(2); playMusic()" class="bg-gradient-to-r from-pink-400 to-rose-400 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all font-bold flex items-center gap-2">
+                        Open My Heart <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: The Beginning -->
+        <div class="slide" id="slide-2">
+            <h2 class="text-3xl text-rose-500 mb-4 animate-float">Our Beginning 🌸</h2>
+            <div class="w-64 h-80 bg-gray-200 rounded-xl overflow-hidden shadow-lg border-4 border-white transform rotate-2">
+                <!-- REPLACE IMAGE BELOW -->
+                <img src="https://images.unsplash.com/photo-1522673607200-1645062cd958?q=80&w=600&auto=format&fit=crop" 
+                     class="w-full h-full object-cover" alt="First Photo">
+            </div>
+            <p class="mt-6 text-center text-gray-700 italic px-4">
+                "This is where our story started...<br>And unknowingly, you became my favorite chapter."
+            </p>
+            <button onclick="nextSlide(3)" class="mt-8 p-3 bg-white rounded-full shadow-md text-pink-500 hover:bg-pink-50">
+                <i data-lucide="chevron-down" class="w-6 h-6 animate-bounce"></i>
+            </button>
+        </div>
+
+        <!-- Slide 3: 365 Days -->
+        <div class="slide" id="slide-3">
+            <div class="text-center">
+                <div class="mb-6 relative">
+                   <i data-lucide="calendar-heart" class="w-20 h-20 mx-auto text-pink-500"></i>
+                </div>
+                <h1 class="text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-pink-500 to-purple-500 handwritten" id="counter">0</h1>
+                <h2 class="text-2xl text-gray-600 mb-6">Days of Us</h2>
+                
+                <div class="space-y-3 text-lg text-gray-700 font-medium">
+                    <p>365 days of smiles 😊</p>
+                    <p>365 days of love ❤️</p>
+                    <p>365 days of choosing you 🧸</p>
+                </div>
+            </div>
+            <button onclick="nextSlide(4)" class="absolute bottom-10 right-10 text-pink-500 hover:text-pink-600 flex items-center gap-1 font-bold">
+                Next <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Slide 4: Checklist -->
+        <div class="slide" id="slide-4">
+            <h2 class="text-3xl text-rose-500 mb-6">Why You're Special 💕</h2>
+            <div class="w-full max-w-xs space-y-4">
+                <!-- Interactive Items -->
+                <div class="flex items-center gap-3 bg-white/60 p-3 rounded-xl shadow-sm cursor-pointer hover:bg-white transition-colors" onclick="toggleCheck(this)">
+                    <div class="w-6 h-6 border-2 border-pink-400 rounded-full flex items-center justify-center text-white"><i data-lucide="check" class="w-4 h-4 opacity-0 transition-opacity"></i></div>
+                    <span class="text-gray-700 font-semibold">Your smile</span>
+                </div>
+                <div class="flex items-center gap-3 bg-white/60 p-3 rounded-xl shadow-sm cursor-pointer hover:bg-white transition-colors" onclick="toggleCheck(this)">
+                    <div class="w-6 h-6 border-2 border-pink-400 rounded-full flex items-center justify-center text-white"><i data-lucide="check" class="w-4 h-4 opacity-0 transition-opacity"></i></div>
+                    <span class="text-gray-700 font-semibold">Your voice</span>
+                </div>
+                <div class="flex items-center gap-3 bg-white/60 p-3 rounded-xl shadow-sm cursor-pointer hover:bg-white transition-colors" onclick="toggleCheck(this)">
+                    <div class="w-6 h-6 border-2 border-pink-400 rounded-full flex items-center justify-center text-white"><i data-lucide="check" class="w-4 h-4 opacity-0 transition-opacity"></i></div>
+                    <span class="text-gray-700 font-semibold">Your anger (yes, really 😄)</span>
+                </div>
+                <div class="flex items-center gap-3 bg-white/60 p-3 rounded-xl shadow-sm cursor-pointer hover:bg-white transition-colors" onclick="toggleCheck(this)">
+                    <div class="w-6 h-6 border-2 border-pink-400 rounded-full flex items-center justify-center text-white"><i data-lucide="check" class="w-4 h-4 opacity-0 transition-opacity"></i></div>
+                    <span class="text-gray-700 font-semibold">Your pure heart</span>
+                </div>
+            </div>
+            <button onclick="nextSlide(5)" class="mt-8 px-6 py-2 bg-pink-400 text-white rounded-full font-bold shadow-md hover:bg-pink-500 transition-all">
+                You're perfect to me ->
+            </button>
+        </div>
+
+        <!-- Slide 5: Gallery Carousel -->
+        <div class="slide" id="slide-5">
+            <h2 class="text-3xl text-rose-500 mb-4">Memory Lane 📸</h2>
+            <div class="relative w-full h-64 bg-white p-2 rounded-2xl shadow-lg transform -rotate-1">
+                <img id="carousel-img" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover rounded-xl transition-all duration-500">
+                
+                <!-- Controls -->
+                <button onclick="changePhoto(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 p-2 rounded-full shadow-md text-pink-500"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                <button onclick="changePhoto(1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 p-2 rounded-full shadow-md text-pink-500"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+            <p class="mt-6 text-center text-gray-600 px-4 text-sm">
+                "Every picture here holds a moment I wish I could relive forever."
+            </p>
+            <button onclick="nextSlide(6)" class="absolute bottom-8 right-8 text-gray-400 hover:text-pink-500">
+                Continue...
+            </button>
+        </div>
+
+        <!-- Slide 6: Riddle 1 -->
+        <div class="slide" id="slide-6">
+            <div class="bg-white/90 p-8 rounded-2xl shadow-xl border border-pink-100 max-w-xs text-center">
+                <span class="text-4xl mb-4 block">🧩</span>
+                <p class="text-gray-700 font-bold text-lg mb-6">
+                    "I'm not a place,<br>But I feel like home.<br>I don't have a heart,<br>Yet I make yours warm.<br>Who am I?"
+                </p>
+                <div id="riddle1-answer" class="hidden mb-4">
+                    <p class="text-2xl font-dancing text-rose-500 font-bold animate-float">Me, when I'm with you 💖</p>
+                </div>
+                <button onclick="revealRiddle('riddle1')" id="riddle1-btn" class="bg-indigo-400 text-white px-6 py-2 rounded-full shadow-md font-bold">
+                    Reveal Answer
+                </button>
+                <button onclick="nextSlide(7)" id="riddle1-next" class="hidden mt-4 text-gray-400 underline text-sm">Next Slide</button>
+            </div>
+        </div>
+
+        <!-- Slide 7: Love Notes -->
+        <div class="slide" id="slide-7">
+            <h2 class="text-2xl text-rose-500 mb-2">Tap the Hearts 💌</h2>
+            <p class="text-xs text-gray-400 mb-8">Find the hidden messages</p>
+            
+            <div class="grid grid-cols-2 gap-4 w-full px-4">
+                <div class="bg-pink-100 h-24 rounded-2xl flex items-center justify-center cursor-pointer shadow-sm hover:scale-105 transition-transform group relative overflow-hidden" onclick="alert('I am so proud of you!')">
+                     <i data-lucide="heart" class="w-8 h-8 text-pink-400 fill-pink-200"></i>
+                     <div class="absolute inset-0 bg-pink-500 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity text-white text-center p-2 text-sm font-bold">I'm proud of you</div>
+                </div>
+                <div class="bg-purple-100 h-24 rounded-2xl flex items-center justify-center cursor-pointer shadow-sm hover:scale-105 transition-transform group relative overflow-hidden">
+                     <i data-lucide="heart" class="w-8 h-8 text-purple-400 fill-purple-200"></i>
+                     <div class="absolute inset-0 bg-purple-400 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity text-white text-center p-2 text-sm font-bold">You are my safe place</div>
+                </div>
+                <div class="bg-blue-100 h-24 rounded-2xl flex items-center justify-center cursor-pointer shadow-sm hover:scale-105 transition-transform group relative overflow-hidden">
+                     <i data-lucide="heart" class="w-8 h-8 text-blue-400 fill-blue-200"></i>
+                     <div class="absolute inset-0 bg-blue-400 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity text-white text-center p-2 text-sm font-bold">I choose you daily</div>
+                </div>
+                <div class="bg-red-100 h-24 rounded-2xl flex items-center justify-center cursor-pointer shadow-sm hover:scale-105 transition-transform group relative overflow-hidden">
+                     <i data-lucide="heart" class="w-8 h-8 text-red-400 fill-red-200"></i>
+                     <div class="absolute inset-0 bg-red-400 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity text-white text-center p-2 text-sm font-bold">Forever & Always</div>
+                </div>
+            </div>
+            <button onclick="nextSlide(8)" class="mt-10 px-8 py-2 border-2 border-pink-300 text-pink-400 rounded-full font-bold hover:bg-pink-50">
+                Continue
+            </button>
+        </div>
+
+        <!-- Slide 8: Teddy Hug -->
+        <div class="slide" id="slide-8">
+            <div class="relative w-48 h-48 flex items-center justify-center">
+                 <!-- Simple SVG Teddy Construction -->
+                 <svg class="w-full h-full animate-float" viewBox="0 0 100 100">
+                    <!-- Body -->
+                    <circle cx="50" cy="60" r="25" fill="#D2B48C"/>
+                    <!-- Ears -->
+                    <circle cx="35" cy="25" r="8" fill="#D2B48C"/>
+                    <circle cx="65" cy="25" r="8" fill="#D2B48C"/>
+                    <circle cx="35" cy="25" r="4" fill="#8B4513"/>
+                    <circle cx="65" cy="25" r="4" fill="#8B4513"/>
+                    <!-- Head -->
+                    <circle cx="50" cy="35" r="20" fill="#D2B48C"/>
+                    <!-- Eyes -->
+                    <circle cx="43" cy="32" r="2" fill="#000"/>
+                    <circle cx="57" cy="32" r="2" fill="#000"/>
+                    <!-- Snout -->
+                    <ellipse cx="50" cy="40" rx="6" ry="4" fill="#FFE4B5"/>
+                    <circle cx="50" cy="39" r="1.5" fill="#000"/>
+                    <!-- Arms (Animated to open) -->
+                    <ellipse cx="25" cy="55" rx="8" ry="12" fill="#D2B48C" transform="rotate(-30 25 55)"/>
+                    <ellipse cx="75" cy="55" rx="8" ry="12" fill="#D2B48C" transform="rotate(30 75 55)"/>
+                 </svg>
+                 <!-- Heart overlay -->
+                 <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 mt-8">
+                    <i data-lucide="heart" class="w-8 h-8 text-red-500 fill-red-500 animate-pulse"></i>
+                 </div>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-700 mt-4 text-center">Virtual Hug Incoming!</h2>
+            <p class="text-gray-500 text-center px-6 mt-2">
+                "If I were there right now, I'd hug you like this... and not let go 🤍"
+            </p>
+            <button onclick="nextSlide(9)" class="absolute bottom-10 right-10 text-pink-500 hover:text-pink-600 flex items-center gap-1 font-bold">
+                Next <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Slide 9: Riddle 2 -->
+        <div class="slide" id="slide-9">
+            <div class="bg-gradient-to-br from-indigo-50 to-pink-50 p-8 rounded-2xl shadow-xl max-w-xs text-center">
+                <span class="text-4xl mb-4 block">🌙</span>
+                <p class="text-gray-700 font-bold text-lg mb-6">
+                    "I follow you everywhere,<br>I grow when you smile,<br>I disappear when you cry.<br>What am I?"
+                </p>
+                <div id="riddle2-answer" class="hidden mb-4">
+                    <p class="text-2xl font-dancing text-indigo-500 font-bold animate-float">My love for you 💕</p>
+                </div>
+                <button onclick="revealRiddle('riddle2')" id="riddle2-btn" class="bg-pink-400 text-white px-6 py-2 rounded-full shadow-md font-bold">
+                    Reveal Answer
+                </button>
+                <button onclick="nextSlide(10)" id="riddle2-next" class="hidden mt-4 text-gray-400 underline text-sm">Next Slide</button>
+            </div>
+        </div>
+
+        <!-- Slide 10: Promises -->
+        <div class="slide" id="slide-10">
+            <div class="text-center w-full">
+                <h2 class="text-3xl text-rose-500 mb-8 font-dancing">What I Promise You 💍</h2>
+                <div class="bg-white/50 p-6 rounded-xl min-h-[150px] flex items-center justify-center relative shadow-inner">
+                    <p id="typewriter" class="text-2xl text-gray-800 font-serif italic"></p>
+                    <span class="animate-pulse text-2xl text-pink-500">|</span>
+                </div>
+            </div>
+            <button onclick="nextSlide(11)" class="mt-12 bg-white text-pink-500 px-6 py-2 rounded-full shadow-md hover:bg-gray-50 transition-colors">
+                Our Future ->
+            </button>
+        </div>
+
+        <!-- Slide 11: Dreams -->
+        <div class="slide" id="slide-11">
+            <h2 class="text-3xl text-purple-500 mb-6 font-dancing">Our Future ✨</h2>
+            <div class="flex flex-col gap-4 w-full px-8">
+                <div class="bg-white p-4 rounded-tl-2xl rounded-tr-2xl rounded-br-2xl shadow-md transform hover:scale-105 transition-transform">
+                    ✈️ Traveling the world together
+                </div>
+                <div class="bg-white p-4 rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl shadow-md transform hover:scale-105 transition-transform ml-auto bg-purple-50">
+                    ☕ Late night coffee & talks
+                </div>
+                <div class="bg-white p-4 rounded-tl-2xl rounded-tr-2xl rounded-br-2xl shadow-md transform hover:scale-105 transition-transform">
+                    👵 Growing old while laughing
+                </div>
+            </div>
+            <p class="mt-8 text-sm text-gray-500 italic">"This is just the beginning..."</p>
+            <button onclick="nextSlide(12)" class="absolute bottom-8 right-8 text-gray-400 hover:text-pink-500">
+                Next
+            </button>
+        </div>
+
+        <!-- Slide 12: Long Message -->
+        <div class="slide" id="slide-12">
+            <h2 class="text-3xl text-rose-500 mb-4 font-dancing">My Heart to Yours 💖</h2>
+            <div class="w-full h-64 bg-white/80 rounded-xl p-4 shadow-inner overflow-y-auto custom-scroll text-left">
+                <!-- EDIT THIS MESSAGE -->
+                <p class="text-gray-700 leading-relaxed">
+                    My dearest,<br><br>
+                    I can't believe it's already been a year. It feels like just yesterday we took that first photo, yet it feels like I've known you forever.<br><br>
+                    Thank you for being my best friend, my partner in crime, and the love of my life. Thank you for patience, for the laughter, and for making even mundane days feel magical.<br><br>
+                    I love you more than words on this screen can say.<br><br>
+                    Forever yours,<br>
+                    [Your Name]
+                </p>
+            </div>
+            <button onclick="nextSlide(13); launchConfetti()" class="mt-6 bg-gradient-to-r from-rose-400 to-red-500 text-white px-8 py-3 rounded-full shadow-lg font-bold hover:scale-105 transition-transform">
+                Read The Finale 🎉
+            </button>
+        </div>
+
+        <!-- Slide 13: Finale -->
+        <div class="slide" id="slide-13">
+            <div class="text-center">
+                <h1 class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-pink-500 handwritten mb-4">Happy Anniversary!</h1>
+                <h2 class="text-2xl text-gray-700 mb-8">I love you so much ❤️</h2>
+                
+                <div class="mb-8">
+                     <!-- Final cute illustration or gif placeholder -->
+                    <i data-lucide="party-popper" class="w-24 h-24 mx-auto text-yellow-500 animate-bounce"></i>
+                </div>
+
+                <p class="text-gray-600 mb-8">Thank you for being mine.</p>
+
+                <button onclick="location.reload()" class="bg-white border-2 border-pink-400 text-pink-500 px-6 py-2 rounded-full font-bold hover:bg-pink-50 transition-colors flex items-center justify-center gap-2 mx-auto">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Replay Our Story
+                </button>
+            </div>
+        </div>
+
+        <!-- Persistent Navigation (Back Button) -->
+        <button onclick="prevSlide()" id="back-btn" class="absolute top-4 left-4 text-gray-400 hover:text-gray-600 hidden z-50">
+            <i data-lucide="arrow-left" class="w-6 h-6"></i>
+        </button>
+
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // State
+        let currentSlide = 1;
+        const totalSlides = 13;
+        
+        // Music Control
+        const bgMusic = document.getElementById('bg-music');
+        let isMusicPlaying = false;
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                document.getElementById('music-icon').setAttribute('data-lucide', 'music');
+                isMusicPlaying = false;
+            } else {
+                playMusic();
+            }
+            lucide.createIcons();
+        }
+
+        function playMusic() {
+            bgMusic.volume = 0.5;
+            bgMusic.play().then(() => {
+                isMusicPlaying = true;
+                document.getElementById('music-icon').setAttribute('data-lucide', 'volume-2');
+                lucide.createIcons();
+            }).catch(e => console.log("Audio play failed (interaction required)"));
+        }
+
+        // Navigation
+        function nextSlide(slideNumber) {
+            // Hide current
+            const currentEl = document.getElementById(`slide-${currentSlide}`);
+            currentEl.classList.remove('active');
+            
+            // Show next
+            currentSlide = slideNumber;
+            const nextEl = document.getElementById(`slide-${currentSlide}`);
+            nextEl.classList.add('active');
+
+            // Handle Back Button visibility
+            const backBtn = document.getElementById('back-btn');
+            if (currentSlide > 1) backBtn.classList.remove('hidden');
+            else backBtn.classList.add('hidden');
+
+            // Trigger specific slide animations
+            if (currentSlide === 3) animateCounter();
+            if (currentSlide === 10) startTypewriter();
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                const currentEl = document.getElementById(`slide-${currentSlide}`);
+                currentEl.classList.remove('active');
+                currentSlide--;
+                const prevEl = document.getElementById(`slide-${currentSlide}`);
+                prevEl.classList.add('active');
+            }
+            if (currentSlide === 1) document.getElementById('back-btn').classList.add('hidden');
+        }
+
+        // Feature: Counter Animation (Slide 3)
+        function animateCounter() {
+            const counterEl = document.getElementById('counter');
+            let count = 0;
+            const target = 365;
+            const duration = 2000; // 2 seconds
+            const interval = 20;
+            const step = target / (duration / interval);
+
+            const timer = setInterval(() => {
+                count += step;
+                if (count >= target) {
+                    count = target;
+                    clearInterval(timer);
+                }
+                counterEl.innerText = Math.floor(count);
+            }, interval);
+        }
+
+        // Feature: Checkbox Toggle (Slide 4)
+        function toggleCheck(element) {
+            const icon = element.querySelector('svg');
+            const box = element.querySelector('div');
+            
+            if (icon.classList.contains('opacity-0')) {
+                icon.classList.remove('opacity-0');
+                box.classList.add('bg-pink-400', 'border-pink-400');
+                box.classList.remove('border-pink-400'); // Keep border color logic simple
+                confetti({
+                    particleCount: 20,
+                    spread: 40,
+                    origin: { y: 0.6 },
+                    colors: ['#ffb7c5', '#e6e6fa']
+                });
+            } else {
+                icon.classList.add('opacity-0');
+                box.classList.remove('bg-pink-400');
+            }
+        }
+
+        // Feature: Photo Carousel (Slide 5)
+        // Add your image URLs here
+        const photos = [
+            "https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=600&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=600&auto=format&fit=crop"
+        ];
+        let currentPhotoIndex = 0;
+
+        function changePhoto(direction) {
+            currentPhotoIndex += direction;
+            if (currentPhotoIndex >= photos.length) currentPhotoIndex = 0;
+            if (currentPhotoIndex < 0) currentPhotoIndex = photos.length - 1;
+            
+            const imgEl = document.getElementById('carousel-img');
+            imgEl.style.opacity = 0;
+            setTimeout(() => {
+                imgEl.src = photos[currentPhotoIndex];
+                imgEl.style.opacity = 1;
+            }, 300);
+        }
+
+        // Feature: Riddles (Slide 6 & 9)
+        function revealRiddle(id) {
+            document.getElementById(`${id}-answer`).classList.remove('hidden');
+            document.getElementById(`${id}-btn`).classList.add('hidden');
+            document.getElementById(`${id}-next`).classList.remove('hidden');
+            document.getElementById(`${id}-next`).classList.add('inline-block');
+        }
+
+        // Feature: Typewriter (Slide 10)
+        function startTypewriter() {
+            const text = "To stand by you, to grow with you, and to love you louder every single year.";
+            const el = document.getElementById('typewriter');
+            el.innerText = "";
+            let i = 0;
+            
+            function type() {
+                if (i < text.length) {
+                    el.innerText += text.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                }
+            }
+            type();
+        }
+
+        // Feature: Confetti (Slide 13)
+        function launchConfetti() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            var random = function(min, max) {
+              return Math.random() * (max - min) + min;
+            };
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              // since particles fall down, start a bit higher than random
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
+        // Background Hearts Generation
+        function createFloatingHearts() {
+            const container = document.getElementById('bg-container');
+            const heartCount = 15;
+            
+            for(let i=0; i<heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤';
+                heart.classList.add('floating-bg-heart');
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(heart);
+            }
+        }
+        createFloatingHearts();
+
+    </script>
+</body>
+</html>
